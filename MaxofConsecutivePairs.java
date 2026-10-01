@@ -3,12 +3,14 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) {
-            arr[i] = sc.nextInt();
-        }
-        for (int i = 0; i < n - 1; i++) {
-            System.out.print(Math.max(arr[i], arr[i + 1]) + " ");
+        int prev = sc.nextInt();
+        for (int i = 1; i < n; i++) {
+            int current = sc.nextInt();
+            System.out.print(Math.max(prev, current));
+            if (i < n - 1) {
+                System.out.print(" ");
+            }
+            prev = current;
         }
     }
 }
